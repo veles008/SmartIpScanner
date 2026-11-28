@@ -1,15 +1,23 @@
 """SmartIpScanner — точка входа приложения."""
 
 import tkinter as tk
+from tkinter import ttk
+from tkinter import scrolledtext
+
+import logic
 
 
-def main() -> None:
+def main():
     """Запускает главное окно приложения."""
     root = tk.Tk()
     root.title("SmartIpScanner")
-    root.geometry("400x300")
-
+    root.geometry("800x650")
     tk.Label(root, text="SmartIpScanner работает").pack(pady=20)
+
+    """текстовое поле для выпвода результирующей информации"""
+
+    log = scrolledtext.ScrolledText(root, wrap="word", state="disabled")
+    log.pack(fill="both", expand=True, padx=5, pady=5)
 
     root.mainloop()
 
